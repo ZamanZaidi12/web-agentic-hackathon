@@ -1,0 +1,123 @@
+{
+  "id": "restaurant",
+  "name": "Saffron Table",
+  "network": "saffron_table",
+  "front_man": "saffron_table_assistant",
+  "port": 8103,
+  "prefix": "SAF",
+  "color": "#a16207",
+  "city": "Bengaluru",
+  "address": "Four restaurants in Bengaluru: Church Row, Indiranagar, Koramangala and Jayanagar (fictional)",
+  "venues": [
+    {
+      "key": "church",
+      "name": "Saffron Table Church Row",
+      "area": "MG Road",
+      "address": "3 Church Row, 6 minutes' walk from Lumiere Lavelle Lane (fictional)",
+      "x": -0.3,
+      "y": -0.2
+    },
+    {
+      "key": "indiranagar",
+      "name": "Saffron Table Indiranagar",
+      "area": "Indiranagar",
+      "address": "12th Main, Indiranagar (fictional)",
+      "x": 4.4,
+      "y": 0.8
+    },
+    {
+      "key": "koramangala",
+      "name": "Saffron Table Koramangala",
+      "area": "Koramangala",
+      "address": "5th Block, Koramangala, 4 minutes' walk from Lumiere Koramangala (fictional)",
+      "x": 1.7,
+      "y": -4.4
+    },
+    {
+      "key": "jayanagar",
+      "name": "Saffron Table Jayanagar",
+      "area": "Jayanagar",
+      "address": "4th Block, Jayanagar (fictional)",
+      "x": -2.5,
+      "y": -6.3
+    }
+  ],
+  "about": "South Indian and coastal dishes at four restaurants across the city. A reservation holds your table with a refundable deposit per seat, taken off your bill.",
+  "categories": [
+    "dining"
+  ],
+  "unit": "seat",
+  "items": [
+    {
+      "key": "table-early",
+      "title": "Dinner table, early sitting",
+      "category": "dining",
+      "description": "90-minute table, deposit per seat",
+      "duration_min": 90,
+      "price": 200,
+      "capacity": 24,
+      "times": [
+        "17:00",
+        "17:30",
+        "18:00",
+        "18:30"
+      ],
+      "venues": [
+        "church",
+        "indiranagar",
+        "koramangala",
+        "jayanagar"
+      ]
+    },
+    {
+      "key": "table-late",
+      "title": "Dinner table, late sitting",
+      "category": "dining",
+      "description": "90-minute table, deposit per seat",
+      "duration_min": 90,
+      "price": 250,
+      "capacity": 24,
+      "times": [
+        "19:00",
+        "19:30",
+        "20:00",
+        "20:30",
+        "21:00",
+        "21:30"
+      ],
+      "venues": [
+        "church",
+        "indiranagar",
+        "koramangala",
+        "jayanagar"
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "id": "KAVERI10",
+      "title": "10% off the deposit with a Kaveri Bank card",
+      "type": "percent",
+      "value": 10,
+      "stackable": true,
+      "conditions": {
+        "bank": "Kaveri Bank"
+      }
+    },
+    {
+      "id": "MOVIEDATE",
+      "title": "₹150 off when your plan includes a movie",
+      "type": "flat",
+      "value": 150,
+      "stackable": true,
+      "conditions": {
+        "bundle_category": "movie"
+      }
+    }
+  ],
+  "payment": {
+    "mode": "pay_later",
+    "note": "Pay at the table after your meal."
+  },
+  "policies": "Holds last 10 minutes. Cancel free within 15 minutes of booking; the deposit is refunded if you cancel at least 2 hours before your table."
+}

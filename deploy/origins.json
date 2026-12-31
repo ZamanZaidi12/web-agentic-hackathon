@@ -1,0 +1,8 @@
+{
+  "planlock": "https://planlock-demo.vercel.app",
+  "arena": "https://planlock-demo-echo-arena.vercel.app",
+  "cab": "https://planlock-demo-zipride.vercel.app",
+  "cinema": "https://planlock-demo-lumiere.vercel.app",
+  "restaurant": "https://planlock-demo-saffron.vercel.app",
+  "travel": "https://planlock-demo-velora.vercel.app"
+}

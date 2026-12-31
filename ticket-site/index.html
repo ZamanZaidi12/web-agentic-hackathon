@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}}</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body style="--brand: {{COLOR}}">
+  <header class="top">
+    <div class="wrap">
+      <h1>{{NAME}}</h1>
+      <p id="about"></p>
+      <p class="small"><span id="address"></span> · <a href="operator.html">Operator desk (demo)</a></p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="trip" class="trip" aria-label="Search trips and stays" hidden></section>
+
+    <section aria-labelledby="offers-h">
+      <h2 id="offers-h">Offers</h2>
+      <ul id="offers" class="offers"></ul>
+      <p class="small">My discounts on this device: <span id="discounts"></span></p>
+    </section>
+
+    <section aria-labelledby="find-h">
+      <h2 id="find-h">Find and book</h2>
+      <form id="search" class="search">
+        <label>Day <select id="f-date"></select></label>
+        <label>Type <select id="f-category"></select></label>
+        <label>Search <input id="f-q" placeholder="Title"></label>
+        <button>Search</button>
+      </form>
+      <table class="listings">
+        <thead><tr><th>What</th><th id="th-when">When</th><th>Price</th><th>Left</th><th>Hold</th></tr></thead>
+        <tbody id="listings"></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="holds-h">
+      <h2 id="holds-h">Your holds</h2>
+      <div id="holds"></div>
+    </section>
+
+    <section aria-labelledby="bookings-h">
+      <h2 id="bookings-h">Your bookings</h2>
+      <div id="bookings"></div>
+      <form id="lookup" class="search">
+        <label>Check a booking code <input id="lookup-code" placeholder="{{PREFIX}}-XXXXX"></label>
+        <button>Check</button>
+      </form>
+      <p id="lookup-result" role="status"></p>
+    </section>
+
+    <section aria-labelledby="policies-h">
+      <h2 id="policies-h">Policies</h2>
+      <p id="policies"></p>
+      <p class="small">This site follows the open ticketing actions in <a href=".well-known/ticketing.json">/.well-known/ticketing.json</a>, so coordinators such as PlanLock can hold and book here after you agree. All names and data on this site are fictional.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask {{NAME}}</h2>
+      <p>Ask about times and offers, or have the assistant hold and book for you.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

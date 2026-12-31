@@ -1,0 +1,95 @@
+{
+  "id": "cab",
+  "name": "ZipRide",
+  "network": "zipride",
+  "front_man": "zipride_assistant",
+  "port": 8104,
+  "prefix": "ZIP",
+  "color": "#047857",
+  "city": "Bengaluru",
+  "address": "Pickups anywhere in central Bengaluru (fictional service)",
+  "about": "Pre-booked city rides. Book a pickup slot; the driver meets you at the address you give at pickup.",
+  "categories": [
+    "ride"
+  ],
+  "unit": "ride",
+  "items": [
+    {
+      "key": "sedan",
+      "title": "Sedan ride, city zone",
+      "category": "ride",
+      "description": "Up to 4 passengers, any two points in the city zone",
+      "duration_min": 40,
+      "price": 380,
+      "capacity": 6,
+      "times": [
+        "16:00",
+        "16:30",
+        "17:00",
+        "17:30",
+        "18:00",
+        "18:30",
+        "19:00",
+        "21:00",
+        "21:30",
+        "22:00",
+        "22:30",
+        "23:00",
+        "23:30"
+      ]
+    },
+    {
+      "key": "autocab",
+      "title": "Auto-cab ride, city zone",
+      "category": "ride",
+      "description": "Up to 3 passengers, any two points in the city zone",
+      "duration_min": 40,
+      "price": 190,
+      "capacity": 8,
+      "times": [
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "21:30",
+        "22:30",
+        "23:30"
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "id": "NORTHSTAR10",
+      "title": "10% off with a Northstar card",
+      "type": "percent",
+      "value": 10,
+      "stackable": false,
+      "conditions": {
+        "bank": "Northstar Card"
+      }
+    },
+    {
+      "id": "SHOWRIDE",
+      "title": "₹60 off rides in a plan with a movie",
+      "type": "flat",
+      "value": 60,
+      "stackable": true,
+      "conditions": {
+        "bundle_category": "movie"
+      }
+    },
+    {
+      "id": "GIGRIDE",
+      "title": "₹60 off rides in a plan with a concert",
+      "type": "flat",
+      "value": 60,
+      "stackable": true,
+      "conditions": {
+        "bundle_category": "concert"
+      }
+    }
+  ],
+  "payment": {"mode": "pay_later", "note": "Pay the driver at the end of the ride."},
+  "policies": "Holds last 10 minutes. Cancel free until 30 minutes before pickup. If your event runs late, you can move the pickup to a later free slot at no cost.",
+  "free_cancel_before_min": 30
+}

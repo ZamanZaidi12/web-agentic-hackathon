@@ -1,0 +1,146 @@
+{
+  "id": "arena",
+  "name": "Echo Arena",
+  "network": "echo_arena",
+  "front_man": "echo_arena_assistant",
+  "port": 8102,
+  "prefix": "ECH",
+  "color": "#5b21b6",
+  "city": "Bengaluru",
+  "address": "Echo Arena, Outer Ring Road, Bengaluru (fictional)",
+  "venues": [
+    {
+      "key": "orr",
+      "name": "Echo Arena",
+      "area": "Outer Ring Road",
+      "address": "Outer Ring Road, near Marathahalli (fictional)",
+      "x": 8.4,
+      "y": -3.4
+    }
+  ],
+  "about": "An indoor and outdoor venue for concerts and cricket.",
+  "categories": [
+    "concert",
+    "sport"
+  ],
+  "unit": "ticket",
+  "items": [
+    {
+      "key": "lantern-set-ga",
+      "title": "The Lantern Set, live: General",
+      "category": "concert",
+      "description": "Indie rock concert, standing area, doors 19:00",
+      "duration_min": 150,
+      "price": 1200,
+      "capacity": 200,
+      "times": [
+        "20:00"
+      ],
+      "days": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "key": "lantern-set-premium",
+      "title": "The Lantern Set, live: Premium",
+      "category": "concert",
+      "description": "Indie rock concert, seated balcony, doors 19:00",
+      "duration_min": 150,
+      "price": 2500,
+      "capacity": 40,
+      "times": [
+        "20:00"
+      ],
+      "days": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "key": "city-derby-stand",
+      "title": "City Derby T20: East Stand",
+      "category": "sport",
+      "description": "Local T20 cricket derby, open stand",
+      "duration_min": 210,
+      "price": 800,
+      "capacity": 300,
+      "times": [
+        "15:30"
+      ],
+      "days": [
+        2,
+        5
+      ]
+    },
+    {
+      "key": "city-derby-pavilion",
+      "title": "City Derby T20: Pavilion",
+      "category": "sport",
+      "description": "Local T20 cricket derby, covered pavilion seats",
+      "duration_min": 210,
+      "price": 2000,
+      "capacity": 60,
+      "times": [
+        "15:30"
+      ],
+      "days": [
+        2,
+        5
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "id": "NORTHSTAR15",
+      "title": "15% off with a Northstar card (up to ₹400)",
+      "type": "percent",
+      "value": 15,
+      "max_discount": 400,
+      "stackable": false,
+      "conditions": {
+        "bank": "Northstar Card"
+      }
+    },
+    {
+      "id": "SENIOR25",
+      "title": "25% off cricket for senior citizens",
+      "type": "percent",
+      "value": 25,
+      "stackable": true,
+      "conditions": {
+        "concession": "senior",
+        "categories": [
+          "sport"
+        ]
+      }
+    },
+    {
+      "id": "GROUP4",
+      "title": "10% off 4 or more tickets",
+      "type": "percent",
+      "value": 10,
+      "stackable": true,
+      "conditions": {
+        "min_qty": 4
+      }
+    },
+    {
+      "id": "RIDEHOME",
+      "title": "₹100 off when your plan includes a ride",
+      "type": "flat",
+      "value": 100,
+      "stackable": true,
+      "conditions": {
+        "bundle_category": "ride"
+      }
+    }
+  ],
+  "payment": {
+    "mode": "prepay",
+    "note": "Paid in advance: approve the payment on our checkout page before booking. Charged only when the booking is confirmed."
+  },
+  "policies": "Holds last 10 minutes. Confirmed bookings can be cancelled free within 15 minutes. If an event is cancelled, tickets are refunded in full."
+}

@@ -1,0 +1,316 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node build.mjs --origins deploy/origins.json",
+  "outputDirectory": "dist",
+  "framework": null,
+  "functions": {
+    "api/ticket.js": {
+      "includeFiles": "{sites/*.json,deploy/origins.json}",
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/.well-known/ticketing.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-echo-arena.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=arena&path=/.well-known/ticketing.json"
+    },
+    {
+      "source": "/status.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-echo-arena.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=arena&path=/status.json"
+    },
+    {
+      "source": "/api/:rest*",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-echo-arena.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=arena&path=/api/:rest*"
+    },
+    {
+      "source": "/.well-known/ticketing.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-zipride.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=cab&path=/.well-known/ticketing.json"
+    },
+    {
+      "source": "/status.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-zipride.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=cab&path=/status.json"
+    },
+    {
+      "source": "/api/:rest*",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-zipride.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=cab&path=/api/:rest*"
+    },
+    {
+      "source": "/.well-known/ticketing.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-lumiere.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=cinema&path=/.well-known/ticketing.json"
+    },
+    {
+      "source": "/status.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-lumiere.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=cinema&path=/status.json"
+    },
+    {
+      "source": "/api/:rest*",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-lumiere.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=cinema&path=/api/:rest*"
+    },
+    {
+      "source": "/.well-known/ticketing.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-saffron.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=restaurant&path=/.well-known/ticketing.json"
+    },
+    {
+      "source": "/status.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-saffron.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=restaurant&path=/status.json"
+    },
+    {
+      "source": "/api/:rest*",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-saffron.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=restaurant&path=/api/:rest*"
+    },
+    {
+      "source": "/.well-known/ticketing.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-velora.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=travel&path=/.well-known/ticketing.json"
+    },
+    {
+      "source": "/status.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-velora.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=travel&path=/status.json"
+    },
+    {
+      "source": "/api/:rest*",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-velora.vercel.app"
+        }
+      ],
+      "destination": "/api/ticket?site=travel&path=/api/:rest*"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo.vercel.app"
+        }
+      ],
+      "destination": "/planlock/index.html"
+    },
+    {
+      "source": "/:file*",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo.vercel.app"
+        }
+      ],
+      "destination": "/planlock/:file*"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-echo-arena.vercel.app"
+        }
+      ],
+      "destination": "/arena/index.html"
+    },
+    {
+      "source": "/:file*",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-echo-arena.vercel.app"
+        }
+      ],
+      "destination": "/arena/:file*"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-zipride.vercel.app"
+        }
+      ],
+      "destination": "/cab/index.html"
+    },
+    {
+      "source": "/:file*",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-zipride.vercel.app"
+        }
+      ],
+      "destination": "/cab/:file*"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-lumiere.vercel.app"
+        }
+      ],
+      "destination": "/cinema/index.html"
+    },
+    {
+      "source": "/:file*",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-lumiere.vercel.app"
+        }
+      ],
+      "destination": "/cinema/:file*"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-saffron.vercel.app"
+        }
+      ],
+      "destination": "/restaurant/index.html"
+    },
+    {
+      "source": "/:file*",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-saffron.vercel.app"
+        }
+      ],
+      "destination": "/restaurant/:file*"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-velora.vercel.app"
+        }
+      ],
+      "destination": "/travel/index.html"
+    },
+    {
+      "source": "/:file*",
+      "has": [
+        {
+          "type": "host",
+          "value": "planlock-demo-velora.vercel.app"
+        }
+      ],
+      "destination": "/travel/:file*"
+    },
+    {
+      "source": "/",
+      "destination": "/planlock/index.html"
+    },
+    {
+      "source": "/:file*",
+      "destination": "/planlock/:file*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)sandbox-worker.js",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'"
+        }
+      ]
+    }
+  ]
+}

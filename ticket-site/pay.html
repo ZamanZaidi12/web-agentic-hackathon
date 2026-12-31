@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}}: checkout (demo)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body style="--brand: {{COLOR}}">
+  <header class="top"><div class="wrap"><h1>{{NAME}}: checkout</h1><p>Demo payment. No real money moves and no card details are asked for.</p></div></header>
+  <main class="wrap">
+    <section class="card" id="box"><p class="muted">Loading the hold…</p></section>
+  </main>
+  <script type="module">
+    // The site's own checkout. Only the visitor approves here: PlanLock and any assistant
+    // just open this page. In a real site, a payment provider's page takes the card.
+    const api = (p, b) => fetch(new URL(`./api/${p}`, location.href), b ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) } : { cache: "no-store" }).then((r) => r.json());
+    const rupees = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
+    const box = document.querySelector("#box");
+    const holdId = new URLSearchParams(location.search).get("hold") || "";
+    const say = (...nodes) => box.replaceChildren(...nodes);
+    const p = (text, cls) => Object.assign(document.createElement("p"), { textContent: text, className: cls || "" });
+
+    function tellOpener(status) {
+      // Only the hold id and a status: the opener checks the hold with this site itself.
+      if (window.opener) window.opener.postMessage({ type: "open-ticketing.payment", hold_id: holdId, status }, "*");
+    }
+
+    const h = await api(`holds/${encodeURIComponent(holdId)}`);
+    if (!h.ok) {
+      say(p(h.reason || "No such hold.", "warn"));
+    } else if (h.payment?.status === "authorized") {
+      say(p(`Already approved: ${rupees(h.payment.amount)} is reserved and will be charged when the booking is confirmed.`, "ok"));
+      tellOpener("authorized");
+    } else {
+      const btn = Object.assign(document.createElement("button"), { textContent: `Approve ${rupees(h.price.total)}` });
+      const deny = Object.assign(document.createElement("button"), { textContent: "Don't pay", className: "secondary", onclick: () => { tellOpener("declined"); window.close(); } });
+      btn.onclick = async () => {
+        btn.disabled = true;
+        const r = await api("pay/authorize", { hold_id: holdId, amount: h.price.total });
+        if (!r.ok) { say(p(r.reason, "warn")); return; }
+        say(p(`Approved. ${rupees(r.payment.amount)} is reserved on ${r.payment.method}, not charged yet. It is charged when the booking is confirmed, and released if it is not.`, "ok"), p("You can close this window.", "muted"));
+        tellOpener("authorized");
+        if (window.opener) setTimeout(() => window.close(), 2500);
+      };
+      const dl = document.createElement("dl");
+      for (const [k, v] of [["What", `${h.qty} × ${h.listing.title}`], ["When", h.listing.starts_at.replace("T", " at ")], ["Amount", rupees(h.price.total)], ["Pay with", "Demo card ending 4242 (no real money)"]]) {
+        dl.append(Object.assign(document.createElement("dt"), { textContent: k }), Object.assign(document.createElement("dd"), { textContent: v }));
+      }
+      say(Object.assign(document.createElement("h2"), { textContent: "Approve the payment" }), dl,
+        p("The amount is reserved now and charged only when the booking is confirmed. If the booking does not go ahead, the reservation is released and nothing is charged.", "small"),
+        btn, " ", deny);
+    }
+  </script>
+</body>
+</html>

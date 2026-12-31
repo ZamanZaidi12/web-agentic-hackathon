@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}}: operator desk (demo)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body style="--brand: {{COLOR}}">
+  <header class="top"><div class="wrap"><h1>{{NAME}}: operator desk</h1><p>Demo only. Delay or cancel a listing, as the operator would, to show how bookings are repaired. <a href="./">Back to the site</a></p></div></header>
+  <main class="wrap">
+    <label>Day <input id="day" type="date"></label>
+    <table class="listings"><thead><tr><th>Listing</th><th>Starts</th><th>Status</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table>
+  </main>
+  <script type="module">
+    const api = (p, b) => fetch(new URL(`./api/${p}`, location.href), b ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) } : {}).then((r) => r.json());
+    const day = document.querySelector("#day");
+    const info = await api("info");
+    day.value = info.today;
+    async function load() {
+      const { listings } = await api(`listings?date=${day.value}`);
+      const rows = document.querySelector("#rows");
+      rows.replaceChildren(...listings.map((l) => {
+        const tr = document.createElement("tr");
+        const cell = (t) => { const td = document.createElement("td"); td.textContent = t; return td; };
+        const actions = document.createElement("td");
+        const btn = (label, body) => { const b = document.createElement("button"); b.textContent = label; b.onclick = async () => { await api("demo/disrupt", { listing_id: l.id, ...body }); load(); }; return b; };
+        actions.append(btn("Delay 45 min", { delay_min: 45 }), " ", btn("Delay 90 min", { delay_min: 90 }), " ", btn("Cancel", { cancel: true }), " ", btn("Clear", { clear: true }));
+        tr.append(cell(l.title), cell(l.starts_at.replace("T", " ")), cell(l.status + (l.notice ? `: ${l.notice}` : "")), actions);
+        return tr;
+      }));
+    }
+    day.onchange = load;
+    load();
+  </script>
+</body>
+</html>

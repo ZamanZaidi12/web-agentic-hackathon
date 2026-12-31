@@ -1,0 +1,22 @@
+{
+  "name": "planlock",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PlanLock: book every ticket in a plan across agentic websites, at the best price, all or nothing.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server/ticketd.mjs",
+    "dev": "node build.mjs && node server/ticketd.mjs",
+    "reset": "node -e \"require('fs').rmSync('data',{recursive:true,force:true});console.log('Demo bookings cleared.')\"",
+    "vercel:config": "node deploy/vercel-config.mjs",
+    "nanda": "node nanda/register.mjs",
+    "otari": "docker start planlock-otari 2>/dev/null || docker run -d --name planlock-otari -v planlock-otari:/data -v \"$PWD/otari/config.yml:/config/config.yml:ro\" -e OTARI_CONFIG_PATH=/config/config.yml -p 127.0.0.1:8000:8000 --restart unless-stopped mzdotai/otari:latest",
+    "otari:stop": "docker stop planlock-otari",
+    "otari:logs": "docker logs planlock-otari"
+  }
+}

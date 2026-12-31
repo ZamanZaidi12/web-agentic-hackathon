@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlanLock</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M11 14v-3a5 5 0 0 1 10 0v3' stroke='white' stroke-width='2.5' fill='none'/%3E%3Crect x='8' y='14' width='16' height='11' rx='2.5' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#assistant">Skip to the assistant</a>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="logo" href="./" aria-label="PlanLock home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="8" y="14" width="16" height="11" rx="2.5" fill="#fff"/></svg>
+        PlanLock
+      </a>
+      <nav aria-label="Sections">
+        <a href="#assistant">Assistant</a>
+        <a href="#search-h">Search</a>
+        <a href="#plan-h">Plan</a>
+        <a href="#guardian-h">Guardian</a>
+        <a href="#sites-h">Sites</a>
+      </nav>
+      <span class="pill">Demo · fictional sites</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <span style="--x:4%;--y:14%;--d:0s">🎬</span><span style="--x:30%;--y:44%;--d:1.2s">🍽️</span>
+      <span style="--x:58%;--y:10%;--d:2.1s">🚕</span><span style="--x:8%;--y:66%;--d:.6s">🎤</span>
+      <span style="--x:80%;--y:40%;--d:1.7s">✈️</span><span style="--x:52%;--y:72%;--d:2.6s">🚆</span><span style="--x:84%;--y:78%;--d:3.1s">🏨</span>
+    </div>
+    <div class="wrap">
+      <h1>Your whole plan, booked together.</h1>
+      <p class="lead">Movies, concerts, matches, dinners, rides, trains, flights and hotels across separate sites. One request, the best price at each site, and either everything is booked or nothing is.</p>
+      <ol class="steps" aria-label="How it works">
+        <li><span class="step-n">1</span><div><strong>Plan</strong><span>Ask the assistant, or search yourself</span></div></li>
+        <li><span class="step-n">2</span><div><strong>Hold &amp; pay</strong><span>Seats held 10 minutes; prepaid items approved on each site</span></div></li>
+        <li><span class="step-n">3</span><div><strong>Book together</strong><span>All or nothing, then Guardian watches for changes</span></div></li>
+      </ol>
+      <ul class="trust" aria-label="Promises">
+        <li>🔒 All or nothing</li>
+        <li>🏷️ Best offer at every site</li>
+        <li>✋ You approve every booking</li>
+        <li>💳 Cards never touch PlanLock</li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="wrap grid">
+    <div class="main-col">
+      <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
+        <div class="card-head">
+          <div>
+            <h2 id="assistant-heading">Plan with the assistant</h2>
+            <p class="assistant-note">Try “A movie tomorrow evening for 2, dinner before, and a ride home.” Your messages go to the AI provider you choose in the settings; PlanLock asks before contacting any ticket site.</p>
+          </div>
+        </div>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="search-h">
+        <div class="card-head">
+          <div>
+            <h2 id="search-h">Search every site yourself</h2>
+            <p class="muted small">Pick what you want and where you are; results come from each site live, with a map of what's nearby.</p>
+          </div>
+        </div>
+        <form id="search" class="search">
+          <fieldset class="cats">
+            <legend class="sr-only">What</legend>
+            <label><input type="radio" name="category" value="movie" checked><span>🎬 Movie</span></label>
+            <label><input type="radio" name="category" value="concert"><span>🎤 Concert</span></label>
+            <label><input type="radio" name="category" value="sport"><span>🏏 Match</span></label>
+            <label><input type="radio" name="category" value="dining"><span>🍽️ Dinner</span></label>
+            <label><input type="radio" name="category" value="ride"><span>🚕 Ride</span></label>
+            <label><input type="radio" name="category" value="train"><span>🚆 Train</span></label>
+            <label><input type="radio" name="category" value="flight"><span>✈️ Flight</span></label>
+            <label><input type="radio" name="category" value="hotel"><span>🏨 Hotel</span></label>
+          </fieldset>
+          <div class="search-row trip-row">
+            <label class="trip-only">From <input name="origin" list="cities" placeholder="Leaving from" autocomplete="off"></label>
+            <button type="button" class="swap trip-only" title="Swap From and To" aria-label="Swap From and To">⇄</button>
+            <label class="dest-label trip-or-hotel">To <input name="destination" list="cities" placeholder="Going to" autocomplete="off"></label>
+            <label class="hotel-only">Nights <input name="nights" type="number" min="1" max="14" value="2"></label>
+            <datalist id="cities">
+              <option value="Bengaluru"></option><option value="Mumbai"></option><option value="Delhi"></option><option value="Goa"></option>
+              <option value="Chennai"></option><option value="Hyderabad"></option><option value="Kochi"></option><option value="Kolkata"></option>
+              <option value="Pune"></option><option value="Jaipur"></option><option value="Mysuru"></option><option value="Coimbatore"></option>
+              <option value="Mangaluru"></option><option value="Hubballi"></option><option value="Ahmedabad"></option><option value="Port Blair"></option>
+            </datalist>
+          </div>
+          <div class="search-row">
+            <label>Day <input name="date" type="date"></label>
+            <label>After <input name="after" type="time"></label>
+            <label>Near <select id="near" name="near" aria-label="Measure distance from"></select></label>
+            <label class="grow">Words <input name="q" type="search" placeholder="A title, e.g. The Monsoon Heist"></label>
+            <button class="primary">Search all sites</button>
+          </div>
+        </form>
+        <div class="find-grid">
+          <div id="map" class="map"></div>
+          <div id="results" class="results" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side-col">
+      <section class="card plan-card" aria-labelledby="plan-h">
+        <div class="card-head">
+          <h2 id="plan-h">Your plan</h2>
+          <span id="plan-count" class="count"></span>
+        </div>
+        <p id="next-step" class="next-step" role="status"></p>
+        <div id="plan"></div>
+        <div class="total">
+          <span>Total</span>
+          <strong id="plan-total"></strong>
+        </div>
+        <div class="buttons">
+          <button id="hold-all" class="primary">Hold everything</button>
+          <button id="release-all" class="secondary">Release</button>
+        </div>
+        <form id="confirm-all" class="confirm">
+          <input name="who" placeholder="Name for the bookings" required aria-label="Name for the bookings" autocomplete="name">
+          <button class="book">Book everything</button>
+        </form>
+        <div id="discounts" class="discounts"></div>
+      </section>
+
+      <section class="card" aria-labelledby="guardian-h">
+        <div class="card-head">
+          <h2 id="guardian-h">🛡️ Guardian</h2>
+        </div>
+        <p class="small muted">While this page is open, Guardian checks your bookings every 20 seconds and flags delays and cancellations.</p>
+        <div id="alerts"></div>
+        <div id="bookings"></div>
+        <div class="buttons">
+          <button id="guardian-check" class="secondary">Check now</button>
+          <button id="notify" class="secondary">Turn on notifications</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sites-h">
+        <div class="card-head">
+          <h2 id="sites-h">Ticket sites</h2>
+        </div>
+        <ul id="sites" class="sites"></ul>
+        <details class="add-site">
+          <summary>Add a site by address</summary>
+          <form id="add-site" class="inline-form">
+            <input name="url" placeholder="https://tickets.example" required aria-label="Site address">
+            <button class="secondary">Add</button>
+          </form>
+          <p id="add-site-result" class="small" role="status"></p>
+          <p class="small muted">Sites join by publishing <code>/.well-known/ticketing.json</code> (open-ticketing/0.1).</p>
+        </details>
+      </section>
+    </aside>
+  </main>
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+  <footer class="wrap small muted">All sites, names, banks and offers in this demo are fictional. Payments are demo only; no real money moves.</footer>
+</body>
+</html>

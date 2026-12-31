@@ -1,0 +1,148 @@
+{
+  "id": "cinema",
+  "name": "Lumiere Cinemas",
+  "network": "lumiere_cinemas",
+  "front_man": "lumiere_assistant",
+  "port": 8101,
+  "prefix": "LUM",
+  "color": "#9a3412",
+  "city": "Bengaluru",
+  "address": "Three cinemas in Bengaluru: Lavelle Road, Koramangala and Whitefield (fictional)",
+  "venues": [
+    {
+      "key": "lavelle",
+      "name": "Lumiere Lavelle Lane",
+      "area": "Lavelle Road",
+      "address": "14 Lavelle Lane (fictional)",
+      "x": -0.7,
+      "y": -0.6
+    },
+    {
+      "key": "koramangala",
+      "name": "Lumiere Koramangala",
+      "area": "Koramangala",
+      "address": "80 Feet Lane, Koramangala (fictional)",
+      "x": 1.9,
+      "y": -4.6
+    },
+    {
+      "key": "whitefield",
+      "name": "Lumiere Whitefield",
+      "area": "Whitefield",
+      "address": "Tech Park Mall, Whitefield (fictional)",
+      "x": 12.6,
+      "y": 1
+    }
+  ],
+  "about": "Neighbourhood cinemas on Lavelle Road, in Koramangala and in Whitefield, showing new releases every day.",
+  "categories": [
+    "movie"
+  ],
+  "unit": "seat",
+  "items": [
+    {
+      "key": "monsoon-heist",
+      "title": "The Monsoon Heist",
+      "category": "movie",
+      "description": "Heist thriller, 2h 10m, Screen 1",
+      "duration_min": 130,
+      "price": 320,
+      "capacity": 60,
+      "times": [
+        "13:00",
+        "16:30",
+        "19:00",
+        "21:45"
+      ],
+      "venues": [
+        "lavelle",
+        "koramangala",
+        "whitefield"
+      ]
+    },
+    {
+      "key": "paper-kites",
+      "title": "Paper Kites",
+      "category": "movie",
+      "description": "Family drama, 1h 55m, Screen 2",
+      "duration_min": 115,
+      "price": 280,
+      "capacity": 40,
+      "times": [
+        "12:15",
+        "15:30",
+        "18:45"
+      ],
+      "venues": [
+        "lavelle",
+        "koramangala"
+      ]
+    },
+    {
+      "key": "orbit-nine",
+      "title": "Orbit Nine",
+      "category": "movie",
+      "description": "Space adventure, 2h 20m, Screen 3",
+      "duration_min": 140,
+      "price": 380,
+      "capacity": 50,
+      "times": [
+        "14:00",
+        "17:30",
+        "20:30"
+      ],
+      "venues": [
+        "lavelle",
+        "whitefield"
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "id": "KAVERI20",
+      "title": "20% off with a Kaveri Bank card (up to ₹150)",
+      "type": "percent",
+      "value": 20,
+      "max_discount": 150,
+      "stackable": false,
+      "conditions": {
+        "bank": "Kaveri Bank"
+      }
+    },
+    {
+      "id": "PAIR10",
+      "title": "10% off 2 or more seats",
+      "type": "percent",
+      "value": 10,
+      "stackable": true,
+      "conditions": {
+        "min_qty": 2
+      }
+    },
+    {
+      "id": "STUDENT80",
+      "title": "₹80 off for students",
+      "type": "flat",
+      "value": 80,
+      "stackable": true,
+      "conditions": {
+        "concession": "student"
+      }
+    },
+    {
+      "id": "DINNERDATE",
+      "title": "15% off when your plan includes a dinner booking",
+      "type": "percent",
+      "value": 15,
+      "stackable": true,
+      "conditions": {
+        "bundle_category": "dining"
+      }
+    }
+  ],
+  "payment": {
+    "mode": "prepay",
+    "note": "Paid in advance: approve the payment on our checkout page before booking. Charged only when the booking is confirmed."
+  },
+  "policies": "Holds last 10 minutes. Confirmed bookings can be cancelled free within 15 minutes; after that, no refunds unless the show is cancelled."
+}

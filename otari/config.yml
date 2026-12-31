@@ -1,0 +1,26 @@
+# Self-hosted Otari (https://github.com/mozilla-ai/otari, Apache-2.0) for the PlanLock demo.
+# Started by `npm run otari` (see package.json). No secrets belong in this file:
+# - the master key is generated on first boot and printed once in the container log;
+# - provider keys (Groq, Gemini, OpenRouter...) are added on the dashboard's
+#   "Hosted providers" page and stored encrypted in the database.
+
+# SQLite on the container's /data volume (named "planlock-otari"), so keys and usage
+# survive restarts.
+database_url: "sqlite:////data/otari.db"
+
+host: "0.0.0.0"
+port: 8000
+
+default_pricing: true
+# Free-tier and local models may have no price in Otari's snapshot; don't refuse them.
+require_pricing: false
+
+# The demo's pages call Otari from the browser with an Otari API key (tk-...), never
+# with cookies. These origins may call the model endpoints.
+cors_inference_origins:
+  - "http://localhost:8100"
+  - "http://localhost:8101"
+  - "http://localhost:8102"
+  - "http://localhost:8103"
+  - "http://localhost:8104"
+  - "http://localhost:8105"
